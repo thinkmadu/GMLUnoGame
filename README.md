@@ -1,7 +1,25 @@
-# Projeto acadêmico: UNO em GML
-Este projeto foi feito para a disciplina de Paradigmas da Programação do professor Klaudio Henrique Mascarenhas Medeiros da Universidade Estadual da Paraíba (UEPB).
-A premissa do projeto era recriar o jogo UNO, com um manual de regras disponibilizado pelo professor, em alguma linguagem que não fosse Python, C, Java, Javascript, C++, C#, Rust, Lua, PHP, Pascal, Ruby, Swift, Delphi, Dart, Typescript, Crystal, Go, Kotlin e Scala.
+<h1 align="center">UNO em GML</h1>
 
-A linguagem escolhida foi a GML (Game Maker Language), disponibilizada pela empresa YoYo Games Ltd. O projeto foi desenvolvido por três pessoas com o intuito de explorar os paradigmas da linguagem e incitar o aprendizado. 
+<p align="center"><strong>As cartas do UNO montadas no GameMaker, para um trabalho de Paradigmas da Programação.</strong></p>
 
-Este repositório usou como referência outro projeto que você pode verificar [aqui](https://github.com/LDinos/gamemaker-uno) 
+<p align="center">
+  <img src="docs/cartas.png" alt="Nove cartas do projeto: números nas quatro cores, reverso, bloqueio, mais dois, muda cor e mais quatro" width="760">
+</p>
+
+**Situação:** este repositório tem os sprites e os objetos das cartas, além da sala do menu. A lógica do jogo não está aqui, então ele ainda não é jogável.
+
+## 🚀 Como abrir
+
+1. Instale o [GameMaker](https://gamemaker.io). O projeto foi salvo na versão 2024.2.
+2. Clone o repositório.
+3. No GameMaker, abra o arquivo `UNO GAME.yyp`.
+
+## 📖 Sobre o trabalho
+
+Foi feito em 2024, por três pessoas, para a disciplina de Paradigmas da Programação do professor Klaudio Henrique Mascarenhas Medeiros, na Universidade Estadual da Paraíba (UEPB).
+
+A proposta era recriar o UNO, seguindo um manual de regras do professor, numa linguagem fora da lista das mais conhecidas. O grupo escolheu GML (*GameMaker Language*), da YoYo Games.
+
+## 🤝 Créditos
+
+O projeto usou como referência o [gamemaker-uno](https://github.com/LDinos/gamemaker-uno), de LDinos.
