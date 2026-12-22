@@ -3,6 +3,10 @@
 <p align="center"><strong>As cartas do UNO montadas no GameMaker, para um trabalho de Paradigmas da Programação.</strong></p>
 
 <p align="center">
+  <strong>Português</strong> · <a href="README.en.md" title="Read in English" aria-label="Read in English">English</a>
+</p>
+
+<p align="center">
   <img src="docs/cartas.png" alt="Nove cartas do projeto: números nas quatro cores, reverso, bloqueio, mais dois, muda cor e mais quatro" width="760">
 </p>
 
