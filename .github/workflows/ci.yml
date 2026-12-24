@@ -1,0 +1,43 @@
+name: CI
+
+# Confere os arquivos do projeto e os links do README. O jogo só compila no
+# GameMaker, que não roda aqui.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # `verificar` é check obrigatório no ruleset: não mude o nome sem mudar lá.
+  verificar:
+    name: verificar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # O GameMaker grava JSON com vírgula sobrando no fim das listas.
+      - name: Arquivos do projeto GameMaker
+        shell: python
+        run: |
+          import json, pathlib, re
+          for p in pathlib.Path(".").rglob("*"):
+              if p.suffix in {".yy", ".yyp", ".resource_order"}:
+                  texto = p.read_text(encoding="utf-8-sig")
+                  json.loads(re.sub(r",(\s*[}\]])", r"\1", texto))
+
+      # Só arquivos do repositório: site de terceiros fora do ar não reprova.
+      - name: Links e imagens locais
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --offline --no-progress '**/*.md'
+          fail: true
